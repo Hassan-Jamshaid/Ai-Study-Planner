@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<nav>
+    <strong style="color:white;">AI Study Planner</strong>
+    <div>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/undo">Undo</a>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+
+<div class="card">
+<h2>Add Study Task</h2>
+<form method="POST" action="/add">
+<input name="subject" placeholder="Subject" required>
+<input type="number" name="hours" placeholder="Hours" required>
+<input type="number" name="priority" placeholder="Priority (1–10)" required>
+<input type="date" name="deadline" required>
+<button>Add Task</button>
+</form>
+</div>
+
+<div class="card">
+<h2>Your Tasks</h2>
+
+{% for t in tasks %}
+<div class="task">
+    <span>
+        <b>{{t.subject}}</b> | {{t.hours}} hrs | Deadline {{t.deadline}}
+    </span>
+
+    <div class="actions">
+        {% if not t.completed %}
+        <a href="/complete/{{t._id}}" title="Complete">✔</a>
+        {% endif %}
+        <a href="/delete/{{t._id}}" title="Delete">✖</a>
+    </div>
+</div>
+
+{% if t.topics %}
+<div style="margin-left:20px; font-size:14px; color:#555;">
+    <b>AI Learning Path (BFS):</b>
+    <ul>
+        {% for topic in t.topics %}
+        <li>{{topic}}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+{% endfor %}
+</div>
+
+<div class="card">
+<h2>📅 AI Daily Plan</h2>
+<ul>
+{% for d in daily %}
+<li>{{d.subject}} – {{d.hours}} hrs</li>
+{% endfor %}
+</ul>
+</div>
+
+<div class="card">
+<h2>🧠 AI Weekly Optimized Plan</h2>
+<ul>
+{% for w in weekly %}
+<li>{{w.subject}}</li>
+{% endfor %}
+</ul>
+</div>
+
+</div>
+</body>
+</html>
